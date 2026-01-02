@@ -1,0 +1,65 @@
+# Executive AI Assistant Configuration
+# Copy this file to config.yaml and customize for your setup.
+
+# OpenAI Configuration (required for AI features)
+# Get your API key from https://platform.openai.com/api-keys
+openai:
+  api_key: "your-api-key-here"
+  model: "gpt-4o-mini"  # Cost-effective default; use "gpt-4o" for better quality
+
+# Vault Configuration
+vault:
+  path: "../"  # Relative path from .ai folder to vault root
+  inbox_path: "01-Inbox/Inbox.md"
+  memory_path: "02-Memory/LongTermMemory.md"
+  patterns_path: "02-Memory/PatternSummary.md"
+  log_path: "90-Logs/SystemLog.md"
+
+# Script Behavior
+scripts:
+  # Summarization settings
+  summarize:
+    enabled: true
+    min_lines: 10  # Only summarize if inbox has this many items
+    preserve_recent: 5  # Keep this many recent items unsummarized
+
+  # Pattern detection settings
+  patterns:
+    enabled: true
+    lookback_days: 30  # How many days of notes to analyze
+    min_confidence: 0.7  # Only report patterns above this confidence
+
+  # Task generation settings
+  tasks:
+    enabled: true
+    max_suggestions: 5  # Maximum tasks to suggest at once
+    require_approval: true  # If true, tasks are suggested but not added
+
+# Daemon Configuration (disabled by default)
+daemons:
+  # Set to true to enable any daemon
+  enabled: false
+
+  # Individual daemon settings (only apply if daemons.enabled is true)
+  scheduled_review:
+    enabled: false
+    check_interval_hours: 24
+    remind_daily_review: true
+    remind_weekly_review: true
+
+  file_watcher:
+    enabled: false
+    watch_inbox: true
+    auto_process: false  # If true, processes new items automatically
+
+# Safety Settings
+safety:
+  dry_run: false  # If true, scripts show what they would do without doing it
+  backup_before_modify: true  # Create .bak files before modifying
+  max_modifications_per_run: 10  # Stop if more than this many changes needed
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARN, ERROR
+  to_file: true
+  to_console: true

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+.eggs/
+*.egg-info/
+*.egg
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Obsidian
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Environment and secrets
+.env
+.env.local
+*.local.yaml
+config.yaml
+
+# Logs (keep template, ignore actual logs)
+obsidian-vault/90-Logs/*.log
+
+# User uploads (keep folder structure)
+obsidian-vault/01-Inbox/Uploads/*
+!obsidian-vault/01-Inbox/Uploads/.gitkeep

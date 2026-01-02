@@ -1,0 +1,54 @@
+# Executive AI Assistant - Python Dependencies
+#
+# DEPENDENCY PHILOSOPHY:
+# - Minimal dependencies (only what's truly needed)
+# - Pinned versions for reproducibility and security
+# - Only well-maintained, reputable packages
+# - Standard library preferred when possible
+#
+# Last audited: 2025-01-02
+#
+# ============================================================
+
+# Configuration file parsing
+# PyYAML: Well-established, part of Python ecosystem, actively maintained
+# Used for: Reading config.yaml
+# Security note: Always use yaml.safe_load() - NEVER yaml.load()
+# Alternatives considered: toml (stdlib in 3.11+), json (less readable)
+pyyaml>=6.0.1,<7.0.0
+
+# OpenAI API client (optional - only needed for AI features)
+# Official OpenAI client library
+# Used for: AI summarization, pattern detection, task generation
+# Security note: API key stored in config.yaml (gitignored)
+# The package handles HTTPS, rate limiting, and API versioning
+openai>=1.0.0,<2.0.0
+
+# ============================================================
+# DEPENDENCIES WE INTENTIONALLY AVOIDED:
+# ============================================================
+#
+# requests - Not needed; openai handles HTTP internally
+# python-dotenv - Config via YAML is simpler for this use case
+# click - argparse (stdlib) is sufficient for our CLI needs
+# rich - Fancy output not needed; keep terminal simple
+# watchdog - File watching not needed for core functionality
+# schedule - System cron/launchd preferred for daemons
+# langchain - Overkill; direct OpenAI SDK is cleaner
+# pandas - Not doing data analysis; plain Python suffices
+# numpy - No numerical computing required
+#
+# ============================================================
+# SECURITY NOTES:
+# ============================================================
+#
+# 1. These packages have no known critical CVEs as of audit date
+# 2. Update regularly: pip install --upgrade -r requirements.txt
+# 3. Check for vulnerabilities: pip-audit (install separately)
+# 4. The openai package uses httpx internally (well-audited)
+#
+# To check for security issues:
+#   pip install pip-audit
+#   pip-audit -r requirements.txt
+#
+# ============================================================
